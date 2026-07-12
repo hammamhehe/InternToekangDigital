@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+
+// 1. PASTIKAN IMPORT NAVBAR DI SINI
 import Navbar from "@/components/navbar"; 
 
-// Konfigurasi Font Poppins
 const poppins = Poppins({ 
   subsets: ["latin"], 
   weight: ["400", "700", "900"] 
@@ -21,25 +22,22 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id">
-      {/* Tambahan min-h-screen dan flex flex-col agar footer tidak naik ke atas */}
       <body className={`${poppins.className} bg-[#FEF5E4] text-slate-900 selection:bg-[#B80B38]/10 selection:text-[#B80B38] antialiased overflow-x-hidden min-h-screen flex flex-col`}>
         
-        {/* NAVBAR TERPISAH */}
+        {/* 2. TARUH NAVBAR DI SINI SEBELUM CHILDREN */}
         <Navbar />
 
-        {/* KONTEN UTAMA (Page.tsx masuk ke sini, flex-grow mendorong footer ke bawah) */}
+        {/* 3. SEMUA PAGE.TSX (BERANDA, TENTANG KAMI, DLL) OTOMATIS MASUK KE DALAM CHILDREN INI */}
         <main className="flex-grow">
           {children}
         </main>
 
-        {/* FOOTER KOMPLIT */}
+        {/* 4. FOOTER DI BAWAH */}
         <footer className="bg-[#96092e] text-white pt-20 pb-10">
           <div className="max-w-7xl mx-auto px-6 lg:px-12">
             
-            {/* Top Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
-              
-              {/* Col 1: Brand */}
+              {/* Brand */}
               <div className="space-y-6">
                 <div className="text-2xl font-black tracking-tight flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-amber-400" />
@@ -49,7 +47,6 @@ export default function RootLayout({
                   Digital Agency Terbaik Di Kota Surakarta dan Tegal, Siap Membantu Bisnis Anda Go Digital
                 </p>
                 <div className="flex gap-4">
-                  {/* Social Icons Mini */}
                   {[
                     { name: 'FB', icon: 'M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3.64l.36-4h-4V7a1 1 0 011-1h3z' },
                     { name: 'IG', icon: 'M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z M17.5 6.5h.01' },
@@ -65,7 +62,7 @@ export default function RootLayout({
                 </div>
               </div>
 
-              {/* Col 2: Useful Links */}
+              {/* Useful Links */}
               <div>
                 <h3 className="font-bold text-lg mb-6 tracking-wide text-amber-400">Useful Links</h3>
                 <ul className="space-y-3">
@@ -79,7 +76,7 @@ export default function RootLayout({
                 </ul>
               </div>
 
-              {/* Col 3: Our Services */}
+              {/* Our Services */}
               <div>
                 <h3 className="font-bold text-lg mb-6 tracking-wide text-amber-400">Our Services</h3>
                 <ul className="space-y-3">
@@ -93,7 +90,7 @@ export default function RootLayout({
                 </ul>
               </div>
 
-              {/* Col 4: Contact Us */}
+              {/* Contact Us */}
               <div>
                 <h3 className="font-bold text-lg mb-6 tracking-wide text-amber-400">Contact Us</h3>
                 <ul className="space-y-5 text-sm text-white/80">
@@ -115,10 +112,8 @@ export default function RootLayout({
                   </li>
                 </ul>
               </div>
-
             </div>
 
-            {/* Bottom Border */}
             <div className="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/60">
               <p>Copyright {new Date().getFullYear()}, <span className="text-white font-bold">toekangdigital</span>. All Rights Reserved.</p>
               <div className="flex gap-6">
