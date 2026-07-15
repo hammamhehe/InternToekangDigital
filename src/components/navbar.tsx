@@ -1,182 +1,138 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+// Tipe data agar TypeScript tidak error
+interface MenuItem {
+  name: string;
+  path: string;
+  sub?: MenuItem[];
+}
+
+// Struktur Data Menu
+const menuItems: MenuItem[] = [
+  { name: "Beranda", path: "/" },
+  { name: "Tentang Kami", path: "/tentang-kami" },
+  {
+    name: "Service",
+    path: "#",
+    sub: [
+      { name: "Social Media Management", path: "/services/social-media-management" },
+      {
+        name: "Website Management",
+        path: "#", // Induk dari sub-menu, tidak perlu link
+        sub: [
+          { name: "Website Management", path: "/services/website-management" },
+          { name: "Website Development", path: "/services/website-development" },
+          { name: "E-Commerce", path: "/services/e-commerce" },
+          { name: "Landing Page", path: "/services/landing-page" },
+        ],
+      },
+      { name: "Video Promotions", path: "/services/video-promotions" },
+      { name: "Logo & Branding", path: "/services/Logo-&-Branding" },
+      { name: "Facebook & Instagram Ads", path: "/services/facebook-instagram-ads" },
+      { name: "Pembicara Digital Marketing", path: "/services/pembicara" },
+    ],
+  },
+  { name: "Portofolio", path: "/portofolio" },
+  { name: "Mitra", path: "/mitra" },
+  { name: "Blog", path: "/blog" },
+];
+
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isServiceOpen, setIsServiceOpen] = useState(false);
-  const [mobileServiceOpen, setMobileServiceOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const pathname = usePathname();
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsServiceOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const services = [
-    { name: "Social Media Management", path: "#" },
-    {
-      name: "Website Management",
-      path: "#",
-      sub: ["Website Management", "Website Development", "E-Commerce", "Landing Page"],
-    },
-    { name: "Video Promotions", path: "#" },
-    { name: "Logo & Branding", path: "#" },
-    { name: "Facebook & Instagram Ads", path: "#" },
-    { name: "Pembicara Digital Marketing", path: "#" },
-  ];
-
-  const navLinks = [
-    { name: "Beranda", path: "/" },
-    { name: "Tentang Kami", path: "/tentang-kami" },
-    { name: "Service", path: "#", isService: true },
-    { name: "Portofolio", path: "#" },
-    { name: "Mitra", path: "#" },
-    { name: "Blog", path: "#" },
-  ];
 
   return (
-    <nav className="bg-[#B80B38] text-white sticky top-0 z-50 shadow-md">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="flex justify-between items-center h-20">
-
-          {/* LOGO */}
-          <Link href="/" className="flex items-center gap-3 cursor-pointer group">
-            <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center transform group-hover:scale-105 transition-transform shadow-sm">
-              <span className="text-[#B80B38] font-black text-xl italic tracking-tighter pr-1">Td</span>
-            </div>
-            <div className="leading-tight">
-              <div className="font-black text-lg tracking-tight">Toekang Digital</div>
-              <div className="text-[10px] font-medium tracking-widest opacity-80 uppercase">Digital Agency Media</div>
-            </div>
+    <nav className="bg-[#B80B38] text-white shadow-md sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="flex items-center justify-between h-20">
+          
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2">
+            <span className="w-6 h-6 rounded-md bg-white flex items-center justify-center">
+              <span className="text-[#B80B38] font-black text-xs">td</span>
+            </span>
+            <span className="font-bold text-xl tracking-tight">Toekang Digital</span>
           </Link>
 
-          {/* MENU DESKTOP */}
+          {/* Menu Desktop */}
           <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link, index) => {
-              const isActive = pathname === link.path;
+            {menuItems.map((item) => (
+              <div key={item.name} className="relative group">
+                {item.sub ? (
+                  // Jika punya sub-menu (Dropdown)
+                  <button
+                    className="flex items-center gap-1 font-bold text-white/90 hover:text-white transition-colors py-2"
+                    onMouseEnter={() => setOpenDropdown(item.name)}
+                    onMouseLeave={() => setOpenDropdown(null)}
+                  >
+                    {item.name}
+                    <svg className="w-4 h-4 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+                  </button>
+                ) : (
+                  // Jika menu biasa
+                  <Link
+                    href={item.path}
+                    className={`font-bold transition-colors py-2 ${pathname === item.path ? "text-amber-300" : "text-white/90 hover:text-white"}`}
+                  >
+                    {item.name}
+                  </Link>
+                )}
 
-              if (link.isService) {
-                return (
-                  <div key={index} className="relative" ref={dropdownRef}>
-                    {/* Tombol Service */}
-                    <button
-                      onClick={() => setIsServiceOpen(!isServiceOpen)}
-                      className={`flex items-center gap-1.5 py-2 text-sm font-medium transition-colors ${
-                        isServiceOpen ? "text-white" : "text-white/80 hover:text-white"
-                      }`}
-                    >
-                      Service
-                      <svg
-                        className={`w-4 h-4 transition-transform duration-300 ${isServiceOpen ? "rotate-180" : ""}`}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </button>
-
-                    {/* DROPDOWN */}
-                    <div
-                      className={`absolute top-full left-0 mt-3 w-64 bg-white rounded-2xl shadow-xl ring-1 ring-black/5 overflow-hidden
-                        transition-all duration-200 origin-top-right
-                        ${isServiceOpen ? "opacity-100 scale-100 visible" : "opacity-0 scale-95 invisible"}`}
-                    >
-                      {/* Garis aksen atas */}
-                      <div className="h-1 bg-[#B80B38] w-full" />
-
-                      <ul className="py-2">
-                        {services.map((s, i) => (
-                          <li key={i}>
-                            {s.sub ? (
-                              /* Induk tidak bisa diklik */
-                              <div className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-400 cursor-default select-none">
-                                <span className="w-1.5 h-1.5 rounded-full bg-slate-200 flex-shrink-0" />
-                                {s.name}
-                              </div>
-                            ) : (
-                              <Link
-                                href={s.path}
-                                onClick={() => setIsServiceOpen(false)}
-                                className="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-slate-700
-                                  hover:bg-[#FFF5F7] hover:text-[#B80B38] transition-colors group"
-                              >
-                                <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-[#B80B38] transition-colors flex-shrink-0" />
-                                {s.name}
-                              </Link>
-                            )}
-
-                            {/* Sub-item inline */}
-                            {s.sub && (
-                              <ul className="pl-8 pb-1">
-                                {s.sub.map((sub, si) => (
-                                  <li key={si}>
-                                    <Link
-                                      href="#"
-                                      onClick={() => setIsServiceOpen(false)}
-                                      className="flex items-center gap-2 px-4 py-1.5 text-xs text-slate-500
-                                        hover:text-[#B80B38] transition-colors"
-                                    >
-                                      <span className="w-1 h-1 rounded-full bg-slate-300 flex-shrink-0" />
-                                      {sub}
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* Divider + CTA */}
-                      <div className="border-t border-slate-100 px-4 py-3">
+                {/* Desktop Dropdown Panel */}
+                {item.sub && (
+                  <div 
+                    className={`absolute top-full left-0 w-64 bg-white text-slate-800 shadow-xl rounded-2xl p-3 border border-slate-100 transition-all duration-200 origin-top-left ${openDropdown === item.name ? "opacity-100 scale-100 visible" : "opacity-0 scale-95 invisible"}`}
+                    onMouseEnter={() => setOpenDropdown(item.name)}
+                    onMouseLeave={() => setOpenDropdown(null)}
+                  >
+                    {item.sub.map((subItem) => (
+                      <div key={subItem.name} className="relative group/nested">
                         <Link
-                          href="#"
-                          onClick={() => setIsServiceOpen(false)}
-                          className="block text-center text-xs font-semibold text-[#B80B38] hover:underline underline-offset-2"
+                          href={subItem.path}
+                          className="block px-4 py-2.5 text-sm font-medium hover:text-[#B80B38] hover:bg-slate-50 rounded-xl transition-colors"
                         >
-                          Lihat Semua Layanan →
+                          {subItem.name}
                         </Link>
-                      </div>
-                    </div>
-                  </div>
-                );
-              }
 
-              return (
-                <Link
-                  key={index}
-                  href={link.path}
-                  className={`text-sm font-medium relative py-2 transition-colors ${
-                    isActive ? "text-white font-bold" : "text-white/80 hover:text-white"
-                  }`}
-                >
-                  {link.name}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-white rounded-full" />
-                  )}
-                </Link>
-              );
-            })}
+                        {/* Nested Dropdown (Website Management) */}
+                        {subItem.sub && (
+                          <div className="pl-4 mt-1 mb-2 border-l-2 border-slate-100 space-y-1">
+                            {subItem.sub.map((nestedItem) => (
+                              <Link
+                                key={nestedItem.name}
+                                href={nestedItem.path}
+                                className="flex items-center gap-2 px-4 py-1.5 text-xs text-slate-500 hover:text-[#B80B38] transition-colors"
+                              >
+                                <span className="w-1 h-1 rounded-full bg-slate-300 shrink-0" />
+                                {nestedItem.name}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
 
-          {/* HAMBURGER */}
-          <div className="lg:hidden flex items-center">
-            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-white p-2">
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          {/* Mobile Menu Button */}
+          <div className="lg:hidden">
+            <button 
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="text-white hover:text-amber-300 p-2"
+            >
+              <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {isMobileMenuOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                 ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
                 )}
               </svg>
             </button>
@@ -184,82 +140,58 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* MOBILE MENU */}
-      <div
-        className={`lg:hidden transition-all duration-300 overflow-hidden bg-[#96092e] ${
-          isMobileMenuOpen ? "max-h-screen" : "max-h-0"
-        }`}
-      >
-        <div className="px-6 py-6 space-y-1">
-          {navLinks.map((link, index) => {
-            if (link.isService) {
-              return (
-                <div key={index}>
-                  <button
-                    onClick={() => setMobileServiceOpen(!mobileServiceOpen)}
-                    className="w-full flex justify-between items-center text-base font-bold border-b border-white/10 pb-3 py-3"
-                  >
-                    Service
-                    <svg
-                      className={`w-4 h-4 transition-transform ${mobileServiceOpen ? "rotate-180" : ""}`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
-                  <div
-                    className={`overflow-hidden transition-all duration-300 ${
-                      mobileServiceOpen ? "max-h-screen" : "max-h-0"
-                    }`}
-                  >
-                    <div className="pl-4 pt-1 pb-2 space-y-1">
-                      {services.map((s, si) => (
-                        <div key={si}>
-                          <Link
-                            href={s.path}
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            className="flex items-center gap-2 text-sm font-semibold text-white/90 py-1.5 hover:text-white"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-white/50 flex-shrink-0" />
-                            {s.name}
-                          </Link>
-                          {s.sub && (
-                            <div className="pl-5 space-y-0.5">
-                              {s.sub.map((subItem, ssi) => (
-                                <Link
-                                  key={ssi}
-                                  href="#"
-                                  onClick={() => setIsMobileMenuOpen(false)}
-                                  className="flex items-center gap-2 text-xs text-white/60 py-1 hover:text-white"
-                                >
-                                  <span className="w-1 h-1 rounded-full bg-white/40 flex-shrink-0" />
-                                  {subItem}
-                                </Link>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
+      {/* Mobile Menu Panel */}
+      {isMobileMenuOpen && (
+        <div className="lg:hidden absolute top-20 left-0 w-full bg-[#96092e] border-t border-white/10 shadow-2xl">
+          <div className="px-4 pt-2 pb-6 space-y-1 max-h-[80vh] overflow-y-auto">
+            {menuItems.map((item) => (
+              <div key={item.name}>
+                <Link
+                  href={item.path}
+                  onClick={() => !item.sub && setIsMobileMenuOpen(false)}
+                  className="block px-3 py-3 font-bold text-white border-b border-white/5"
+                >
+                  {item.name}
+                </Link>
+
+                {/* Sub Menu Mobile */}
+                {item.sub && (
+                  <div className="pl-6 bg-black/10 py-2">
+                    {item.sub.map((subItem) => (
+                      <div key={subItem.name}>
+                        <Link
+                          href={subItem.path}
+                          onClick={() => !subItem.sub && setIsMobileMenuOpen(false)}
+                          className="block px-3 py-2 text-sm text-white/90 hover:text-amber-300"
+                        >
+                          {subItem.name}
+                        </Link>
+
+                        {/* Nested Sub Menu Mobile */}
+                        {subItem.sub && (
+                          <div className="pl-6 py-1 space-y-1">
+                            {subItem.sub.map((nestedItem) => (
+                              <Link
+                                key={nestedItem.name}
+                                href={nestedItem.path}
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                className="flex items-center gap-2 px-3 py-1.5 text-xs text-white/70 hover:text-amber-300"
+                              >
+                                <span className="w-1 h-1 rounded-full bg-white/50 shrink-0" />
+                                {nestedItem.name}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
                   </div>
-                </div>
-              );
-            }
-            return (
-              <Link
-                key={index}
-                href={link.path}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block text-base font-bold border-b border-white/10 pb-3 py-3"
-              >
-                {link.name}
-              </Link>
-            );
-          })}
+                )}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </nav>
   );
 }

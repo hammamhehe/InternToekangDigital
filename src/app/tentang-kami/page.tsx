@@ -27,18 +27,15 @@ export default function TentangKami() {
   return (
     <div className="bg-[#FEF5E4] text-slate-900 min-h-screen overflow-x-hidden selection:bg-[#B80B38]/20 selection:text-[#B80B38]">
       
-      {/* AMBIENT GLOW BACKGROUNDS */}
-      <div className="fixed top-0 left-0 w-[500px] h-[500px] bg-white/40 blur-[120px] rounded-full pointer-events-none z-0" />
-      <div className="fixed bottom-0 right-0 w-[600px] h-[600px] bg-amber-400/5 blur-[150px] rounded-full pointer-events-none z-0" />
-
-      {/* SECTION 1: SIAPA TOEKANG DIGITAL (ULTRA MODERN HERO) */}
+      {/* SECTION 1: SIAPA TOEKANG DIGITAL */}
       <section className="pt-24 pb-16 sm:py-28 lg:py-36 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <div className="absolute top-10 left-4 text-[7rem] sm:text-[10rem] font-black text-slate-900/[0.02] select-none pointer-events-none tracking-tighter font-sans">
+          PROFILE
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center relative z-10">
           
           <div className="lg:col-span-6 space-y-6 sm:space-y-8 text-center sm:text-left px-2 sm:px-0 relative">
-            {/* Dekorasi titik */}
-            <div className="hidden sm:block absolute -top-10 -left-10 w-20 h-20 bg-[radial-gradient(#B80B38_2px,transparent_2px)] [background-size:16px_16px] opacity-10" />
-
             <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/80 backdrop-blur-xl border border-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-[#B80B38] font-bold text-[10px] sm:text-xs uppercase tracking-widest transition-transform hover:scale-105">
               <span className="w-2 h-2 rounded-full bg-[#B80B38] shadow-[0_0_10px_rgba(184,11,56,0.8)] animate-pulse" />
               Kenali Lebih Dekat
@@ -56,24 +53,25 @@ export default function TentangKami() {
               <p>
                 Tim kami beranggotakan para tenaga praktisi profesional yang berpengalaman di dunia IT, desain, business development, dan marketing. Kami percaya bahwa transisi digital yang sukses membutuhkan fondasi teknologi solid dan konten yang emosional.
               </p>
+              <p>
+                Kami profesional dan berpengalaman mensupport dan memberikan solusi dalam proses digital marketing maupun digital operation bagi klien kami. Tidak sebatas produk atau service digital, kami berfokus pada hasil jangka panjang yang berdampak langsung ke profitabilitas bisnis Anda.
+              </p>
             </div>
           </div>
 
           <div className="lg:col-span-6 relative w-full flex flex-col sm:flex-row lg:flex-col items-center justify-center gap-6 lg:gap-0 mt-8 lg:mt-0">
-            {/* Main Image with Hover Tilt */}
-            <div className="w-full max-w-[280px] sm:max-w-md aspect-[4/3] rounded-[2rem] overflow-hidden shadow-[0_20px_50px_-15px_rgba(0,0,0,0.3)] border-8 border-white relative z-10 shrink-0 transform lg:group-hover:-translate-y-2 lg:hover:rotate-1 transition-all duration-500">
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent z-10" />
+            <div className="w-full max-w-[280px] sm:max-w-md aspect-[4/3] rounded-[2rem] overflow-hidden shadow-[0_20px_50px_-15px_rgba(0,0,0,0.25)] border-8 border-white relative z-10 shrink-0">
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 to-transparent z-10" />
               <img 
                 src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800" 
                 alt="Kantor Toekang Digital" 
-                className="w-full h-full object-cover transform hover:scale-110 transition-transform duration-700"
+                className="w-full h-full object-cover"
               />
             </div>
             
-            {/* Glassmorphism Floating Card */}
-            <div className="w-full max-w-[280px] sm:max-w-sm p-6 sm:p-8 bg-white/70 backdrop-blur-2xl rounded-[2rem] border border-white shadow-[0_30px_60px_-15px_rgba(184,11,56,0.15)] lg:-mt-20 lg:-ml-16 relative z-20 transition-all duration-500 hover:-translate-y-2 group">
+            <div className="w-full max-w-[280px] sm:max-w-sm p-6 sm:p-8 bg-white/90 backdrop-blur-2xl rounded-[2rem] border border-white shadow-[0_30px_60px_-15px_rgba(184,11,56,0.12)] lg:-mt-20 lg:-ml-16 relative z-20 transition-all duration-500 hover:-translate-y-2 group">
               <div className="flex items-center gap-3 mb-4 justify-center sm:justify-start">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#B80B38] to-[#ff4d79] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#B80B38] to-[#ff4d79] flex items-center justify-center shadow-md">
                   <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                 </div>
                 <h3 className="text-slate-900 font-black text-sm uppercase tracking-widest">Sesuai Kebutuhan</h3>
@@ -87,14 +85,12 @@ export default function TentangKami() {
         </div>
       </section>
 
-      {/* SECTION 2: VISION & MISSION (CINEMATIC DARK MODE) */}
+      {/* SECTION 2: VISION & MISSION */}
       <section className="bg-[#0f172a] text-white py-20 md:py-32 relative overflow-hidden">
-        {/* Animated Glows */}
-        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[40rem] h-[40rem] bg-[#B80B38]/20 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[30rem] h-[30rem] bg-amber-500/10 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[40rem] h-[40rem] bg-[#B80B38]/15 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[30rem] h-[30rem] bg-amber-500/5 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="max-w-5xl mx-auto px-6 text-center space-y-12 relative z-10">
-          
           <div className="space-y-4">
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight">
               Vision & <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-100">Mission</span>
@@ -103,9 +99,8 @@ export default function TentangKami() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 text-left">
-            {/* Kartu Visi */}
-            <div className="group p-8 md:p-10 bg-white/[0.03] hover:bg-white/[0.08] backdrop-blur-3xl rounded-[2rem] border border-white/10 hover:border-amber-400/30 transition-all duration-500 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-20 group-hover:scale-150 transition-all duration-700 text-9xl font-black text-white pointer-events-none select-none">V</div>
+            <div className="group p-8 md:p-10 bg-white/[0.02] hover:bg-white/[0.06] backdrop-blur-3xl rounded-[2rem] border border-white/10 hover:border-amber-400/30 transition-all duration-500 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-15 group-hover:scale-150 transition-all duration-700 text-9xl font-black text-white pointer-events-none select-none">V</div>
               <strong className="text-amber-400 font-black block text-sm tracking-widest uppercase mb-4 flex items-center gap-2">
                 <span className="w-2 h-2 bg-amber-400 rounded-full" /> Visi Kami
               </strong>
@@ -114,9 +109,8 @@ export default function TentangKami() {
               </p>
             </div>
 
-            {/* Kartu Misi */}
-            <div className="group p-8 md:p-10 bg-white/[0.03] hover:bg-white/[0.08] backdrop-blur-3xl rounded-[2rem] border border-white/10 hover:border-[#B80B38]/40 transition-all duration-500 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-20 group-hover:scale-150 transition-all duration-700 text-9xl font-black text-white pointer-events-none select-none">M</div>
+            <div className="group p-8 md:p-10 bg-white/[0.02] hover:bg-white/[0.06] backdrop-blur-3xl rounded-[2rem] border border-white/10 hover:border-[#B80B38]/40 transition-all duration-500 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-15 group-hover:scale-150 transition-all duration-700 text-9xl font-black text-white pointer-events-none select-none">M</div>
               <strong className="text-[#B80B38] font-black block text-sm tracking-widest uppercase mb-4 flex items-center gap-2">
                 <span className="w-2 h-2 bg-[#B80B38] rounded-full" /> Misi Kami
               </strong>
@@ -125,14 +119,16 @@ export default function TentangKami() {
               </p>
             </div>
           </div>
-
         </div>
       </section>
 
-      {/* SECTION 3: KOMITMEN / FOKUS UTAMA (BENTO GRID STYLE) */}
-      <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          
+      {/* SECTION 3: KOMITMEN / FOKUS UTAMA */}
+      <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto relative overflow-hidden">
+        <div className="absolute top-12 right-12 text-[8rem] sm:text-[12rem] font-black text-slate-900/[0.015] select-none pointer-events-none tracking-tighter">
+          FOKUS
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start relative z-10">
           <div className="lg:col-span-4 space-y-5 text-center lg:text-left lg:sticky lg:top-32">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-amber-200 text-amber-600 font-bold text-xs uppercase tracking-widest shadow-sm">
               Fokus Utama
@@ -140,7 +136,7 @@ export default function TentangKami() {
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
               Komitmen <br className="hidden lg:block"/> Kuat Kami
             </h2>
-            <p className="text-slate-500 text-sm leading-relaxed max-w-xs mx-auto lg:mx-0">
+            <p className="text-slate-500 text-sm leading-relaxed max-w-xs mx-auto lg:mx-0 font-medium">
               Prinsip yang kami pegang teguh untuk memastikan setiap project berjalan sempurna dan berdampak.
             </p>
           </div>
@@ -159,14 +155,16 @@ export default function TentangKami() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
-      {/* SECTION 4: MEET THE TEAM (GRAYSCALE TO COLOR HOVER) */}
-      <section className="py-20 md:py-28 bg-white border-t border-slate-100 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-16">
-          
+      {/* SECTION 4: MEET THE TEAM */}
+      <section className="py-20 md:py-28 bg-white border-t border-slate-100 relative overflow-hidden">
+        <div className="absolute top-10 left-1/2 -translate-x-1/2 text-[6rem] sm:text-[9rem] font-black text-slate-900/[0.01] select-none pointer-events-none tracking-widest">
+          IMPROVEMENT
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-16 relative z-10">
           <div className="text-center space-y-4">
             <div className="text-xs uppercase tracking-widest font-black text-[#B80B38] opacity-70">The Specialists</div>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">Meet The Team</h2>
@@ -177,7 +175,6 @@ export default function TentangKami() {
             {dataTim.map((member, idx) => (
               <div key={idx} className="group bg-white rounded-[2rem] p-6 sm:p-8 border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_30px_60px_-15px_rgba(184,11,56,0.15)] hover:border-[#B80B38]/20 transition-all duration-500 hover:-translate-y-2 flex flex-col items-center text-center">
                 
-                {/* Efek Foto Premium (Grayscale -> Color) */}
                 <div className="w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden border-4 border-slate-50 group-hover:border-[#FEF5E4] shadow-inner mb-6 shrink-0 relative transition-colors duration-500">
                   <div className="absolute inset-0 rounded-full shadow-[inset_0_0_20px_rgba(0,0,0,0.1)] z-10 pointer-events-none" />
                   <img 
@@ -190,31 +187,28 @@ export default function TentangKami() {
                 <div className="space-y-1 mb-6 flex-1">
                   <h3 className="text-slate-900 font-black text-lg md:text-xl leading-tight tracking-tight group-hover:text-[#B80B38] transition-colors">{member.name}</h3>
                   <p className="text-amber-500 text-[10px] md:text-xs font-black uppercase tracking-widest">{member.role}</p>
-                  <p className="text-slate-500 text-xs sm:text-sm pt-3 px-2 leading-relaxed font-medium">{member.bio}</p>
+                  <p className="text-slate-500 text-xs sm:text-sm pt-3 px-2 leading-relaxed font-medium text-justify sm:text-center">{member.bio}</p>
                 </div>
 
-                {/* Sosial Media Animasi Naik */}
                 <div className="flex gap-3 pt-4 border-t border-slate-100/80 w-full justify-center transform translate-y-2 opacity-80 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                  <a href={member.links.fb} aria-label="Facebook" className="w-9 h-9 rounded-full bg-slate-50 hover:bg-[#B80B38] hover:text-white text-slate-400 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm">
+                  <a href={member.links.fb} className="w-9 h-9 rounded-full bg-slate-50 hover:bg-[#B80B38] hover:text-white text-slate-400 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm">
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3.64l.36-4h-4V7a1 1 0 011-1h3z"/></svg>
                   </a>
-                  <a href={member.links.ig} aria-label="Instagram" className="w-9 h-9 rounded-full bg-slate-50 hover:bg-[#B80B38] hover:text-white text-slate-400 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm">
+                  <a href={member.links.ig} className="w-9 h-9 rounded-full bg-slate-50 hover:bg-[#B80B38] hover:text-white text-slate-400 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/></svg>
                   </a>
-                  <a href={member.links.ln} aria-label="LinkedIn" className="w-9 h-9 rounded-full bg-slate-50 hover:bg-[#B80B38] hover:text-white text-slate-400 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm">
+                  <a href={member.links.ln} className="w-9 h-9 rounded-full bg-slate-50 hover:bg-[#B80B38] hover:text-white text-slate-400 flex items-center justify-center transition-all duration-300 hover:scale-110 shadow-sm">
                     <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                   </a>
                 </div>
-
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
       {/* SECTION 5: SAAS-STYLE NEWSLETTER & PARTNERSHIP */}
-      <section className="py-20 md:py-28 bg-[#FEF5E4] px-4 sm:px-6 lg:px-12">
+      <section className="py-20 md:py-28 bg-[#FEF5E4] px-4 sm:px-6 lg:px-12 relative z-10">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
           
           <div className="group p-8 sm:p-10 bg-white rounded-[2.5rem] border border-slate-100 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.05)] hover:shadow-xl transition-all duration-500 flex flex-col justify-between space-y-8 relative overflow-hidden">
@@ -269,7 +263,7 @@ export default function TentangKami() {
             Butuh Support Dari <span className="text-[#B80B38]">TIM PRO</span> <br className="hidden sm:block"/>
             Toekang Digital?
           </h2>
-          <p className="text-slate-500 text-sm md:text-base leading-relaxed max-w-2xl mx-auto font-medium">
+          <p className="text-slate-500 text-sm md:text-base leading-relaxed max-w-2xl mx-auto font-medium text-justify sm:text-center">
             Kami paham menggunakan layanan digital baru membutuhkan kepercayaan penuh. Oleh sebab itu, tim spesialis kami siap memberikan pendampingan intensif <strong className="text-slate-800">100% bebas risiko</strong> untuk kesuksesan bisnis Anda.
           </p>
           <div className="pt-4">
