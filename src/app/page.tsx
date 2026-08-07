@@ -1,12 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { client } from "@/sanity/lib/client"; // Pastikan path ini sesuai dengan folder sanity kamu
+import Link from "next/link";
 
 export default function Home() {
   const [bukaKontak, setBukaKontak] = useState(false);
   
   // State untuk Interactive Funnel Section
   const [activePhase, setActivePhase] = useState(0);
+
+  // State untuk menyimpan data dari Sanity
+ const [posts, setPosts] = useState<any[]>([]);
+
+  // Fungsi penarik data Sanity (berjalan otomatis saat halaman dimuat)
+  useEffect(() => {
+    const ambilDataSanity = async () => {
+      try {
+        const data = await client.fetch(`*[_type == "post"]`);
+        console.log("Berhasil ditarik dari Sanity! Ini datanya:", data);
+        setPosts(data);
+      } catch (error) {
+        console.error("Gagal menarik data:", error);
+      }
+    };
+
+    ambilDataSanity();
+  }, []);
 
   // Data Tech Stack Programming
   const techStack = [
@@ -463,6 +483,54 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* 6.5. ARTIKEL DARI SANITY CMS */}
+        <section className="py-16 md:py-20 lg:py-28 bg-slate-50">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+            <div className="text-center mb-12 md:mb-16 space-y-4">
+              <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+                Artikel & Info <span className="text-[#B80B38]">Terbaru</span>
+              </h2>
+              <p className="text-slate-500 font-medium max-w-2xl mx-auto text-sm md:text-base">
+                Data di bawah ini ditarik secara real-time langsung dari Sanity CMS.
+              </p>
+            </div>
+
+            {/* Logika untuk menampilkan loading atau data */}
+            {posts.length === 0 ? (
+              <div className="flex justify-center items-center py-10">
+                <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#B80B38]"></div>
+                <span className="ml-3 text-slate-500 font-medium">Memuat data dari Sanity...</span>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                {posts.map((post: any) => (
+                  <Link 
+                    key={post._id} 
+                    href={`/blog/${post.slug.current}`}
+                    className="bg-white p-6 md:p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between cursor-pointer group"
+                  >
+                    <div>
+                      <div className="inline-block px-3 py-1 mb-4 rounded-full bg-amber-100 text-amber-700 font-bold text-[10px] uppercase tracking-widest">
+                        Artikel
+                      </div>
+                      <h3 className="text-xl font-black text-slate-900 mb-3 leading-tight group-hover:text-[#B80B38] transition-colors">
+                        {post.title}
+                      </h3>
+                    </div>
+                    
+                    <div className="mt-6 flex items-center gap-2 text-[#B80B38] font-bold text-sm">
+                      Baca Selengkapnya
+                      <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 

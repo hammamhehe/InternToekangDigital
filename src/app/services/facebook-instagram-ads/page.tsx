@@ -100,7 +100,7 @@ export default function CompleteMetaAdsMarketingPage() {
     <div className="w-full bg-[#FAFAFA] text-slate-800 antialiased selection:bg-rose-100 selection:text-rose-900">
       
       {/* =========================================================================
-          PART 1: HERO SECTION (Kembali Polos Premium & Memiliki Elemen Bagan Sebelumnya)
+          PART 1: HERO SECTION
          ========================================================================= */}
       <section className="relative bg-[#B90E39] text-white py-24 overflow-hidden flex items-center border-t border-white/10">
         <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-gradient-to-br from-purple-600/10 to-transparent blur-[120px] pointer-events-none" />
@@ -114,11 +114,8 @@ export default function CompleteMetaAdsMarketingPage() {
                 🚀 Meta Ads Performance Solutions
               </div>
               
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight uppercase tracking-tight">
-                JASA IKLAN FACEBOOK <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-white">
-                  INSTAGRAM ADS DI JAKARTA
-                </span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight uppercase tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-yellow-100 to-amber-300">
+                JASA IKLAN FACEBOOK <br /> INSTAGRAM ADS
               </h1>
               
               <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
@@ -160,12 +157,13 @@ export default function CompleteMetaAdsMarketingPage() {
       </section>
 
       {/* =========================================================================
-          PART 2: SOLUSI REMOTE & POIN MANFAAT BENTO GRID
+          PART 2: CONTENT SECTION (FIXED: PERBAIKAN TOTAL LAYOUT STICKY)
          ========================================================================= */}
-      <section className="py-24 bg-[#F4F4F6] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section className="py-24 bg-[#F4F4F6] border-b border-slate-200 relative">
+        {/* KUNCI UTAMA: Menggunakan items-stretch agar tinggi kolom kanan sama dengan kiri */}
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           
-          {/* Sisi Kiri: Alur Kerja & Bento Grid */}
+          {/* SISI KIRI: Konten Panjang */}
           <div className="lg:col-span-8 space-y-16">
             
             {/* Opsi Alur Remote */}
@@ -177,7 +175,7 @@ export default function CompleteMetaAdsMarketingPage() {
                 Kerja Cepat Secara <span className="text-[#B90E39]">Remote & Profesional</span>
               </h2>
               <p className="text-slate-600 leading-relaxed text-sm sm:text-base font-light">
-                Kami menyediakan Jasa Iklan Facebook Instagram ads terpercaya untuk area <span className="font-semibold text-slate-900">Jakarta, Bogor, Depok, Tangerang, Bekasi, hingga Karawang</span>. Seluruh koordinasi, riset audience, penentuan target, hingga review laporan dapat dieksekusi secara remote lewat video meeting berkala untuk menghemat waktu Anda.
+                Kami menyediakan Jasa Iklan Facebook Instagram ads terpercaya untuk area Jakarta, Bogor, Depok, Tangerang, Bekasi, hingga Karawang. Seluruh koordinasi, riset audience, penentuan target, hingga review laporan dapat dieksekusi secara remote lewat video meeting berkala untuk menghemat waktu Anda.
               </p>
 
               {/* Alur Langkah */}
@@ -199,7 +197,7 @@ export default function CompleteMetaAdsMarketingPage() {
               </div>
             </div>
 
-            {/* Bento Grid Manfaat (Tanpa garis merah di samping judul) */}
+            {/* Bento Grid Manfaat */}
             <div className="space-y-8">
               <div className="space-y-2">
                 <h3 className="text-2xl sm:text-3xl font-black text-slate-900 uppercase tracking-tight">
@@ -211,7 +209,7 @@ export default function CompleteMetaAdsMarketingPage() {
                 </p>
               </div>
 
-              {/* Grid Bento yang Dirapikan */}
+              {/* Grid Bento */}
               <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
                 {manfaatList.map((item, idx) => (
                   <div 
@@ -251,11 +249,11 @@ export default function CompleteMetaAdsMarketingPage() {
 
           </div>
 
-          {/* Sisi Kanan: Flyer Informasi */}
-          <div className="lg:col-span-4 space-y-6">
-            <div className="lg:sticky lg:top-6 space-y-6">
+          {/* SISI KANAN: TERKUNCI STICKY TANPA DELAY */}
+          <div className="lg:col-span-4 w-full relative">
+            <div className="lg:sticky lg:top-8 space-y-6">
               
-              {/* Flyer 1 */}
+              {/* Flyer 1: Jasa Strategis Meta Ads */}
               <div className="bg-gradient-to-br from-[#EA8923] to-[#D45934] text-white p-6 rounded-[2rem] shadow-xl border border-amber-600/20 space-y-5 relative overflow-hidden">
                 <div className="absolute -top-10 -right-10 w-24 h-24 bg-white/5 rounded-full blur-xl" />
                 <div className="text-center">
@@ -263,7 +261,7 @@ export default function CompleteMetaAdsMarketingPage() {
                   <h3 className="text-xl font-black mt-2 tracking-tight uppercase">JASA STRATEGIS META ADS</h3>
                 </div>
                 <p className="text-xs text-amber-50 leading-relaxed text-center font-light">
-                  Platform Meta menjangkau lebih dari <span className="font-bold underline text-white">130 Juta pengguna aktif</span> di Indonesia. Iklan Anda akan otomatis tayang di Instagram, Facebook, & Messenger secara presisi.
+                  Platform Meta menjangkau lebih dari 130 Juta pengguna aktif di Indonesia. Iklan Anda akan otomatis tayang di Instagram, Facebook, & Messenger secara presisi.
                 </p>
                 
                 <div className="bg-black/10 p-4 rounded-2xl border border-white/5 space-y-3">
@@ -292,23 +290,31 @@ export default function CompleteMetaAdsMarketingPage() {
                 </button>
               </div>
 
-              {/* Flyer 2 */}
-              <div className="bg-[#0A1128] text-white p-6 rounded-[2rem] shadow-xl border border-slate-800 space-y-4">
-                <div className="flex gap-2.5 items-center">
-                  <span className="text-2xl p-2 bg-slate-900 rounded-xl">🎁</span>
+              {/* Flyer 2: Fasilitas Tambahan */}
+              <div className="bg-[#0A1128] text-white p-6 md:p-8 rounded-[2rem] shadow-xl border border-slate-800 space-y-6">
+                <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
+                  <span className="text-3xl p-3 bg-slate-900 rounded-2xl w-fit">🎁</span>
                   <div>
-                    <h4 className="text-xs font-mono text-sky-400 font-bold uppercase">All-In-One Benefits</h4>
-                    <h3 className="text-sm font-extrabold text-slate-100">Fasilitas Tambahan Kami</h3>
+                    <h4 className="text-xs font-mono text-sky-400 font-bold uppercase tracking-widest">All-In-One Benefits</h4>
+                    <h3 className="text-lg font-extrabold text-slate-100">Fasilitas Tambahan Kami</h3>
                   </div>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed font-light">
+                
+                <p className="text-sm text-slate-300 leading-relaxed font-light border-l-2 border-sky-500 pl-4">
                   Kami tidak hanya menyalakan iklan, kami merancang strategi konversi secara menyeluruh.
                 </p>
-                <div className="grid grid-cols-2 gap-2 text-center text-[10px] font-bold text-white">
-                  <div className="p-2.5 bg-slate-900 rounded-xl border border-slate-800">DATA RISET</div>
-                  <div className="p-2.5 bg-slate-900 rounded-xl border border-slate-800">COPYWRITING</div>
-                  <div className="p-2.5 bg-slate-900 rounded-xl border border-slate-800">LANDING PAGE</div>
-                  <div className="p-2.5 bg-slate-900 rounded-xl border border-slate-800">DATA REPORT</div>
+                
+                <div className="grid grid-cols-2 gap-3 text-center">
+                  {["DATA RISET", "COPYWRITING", "LANDING PAGE", "DATA REPORT"].map((label, idx) => (
+                    <div 
+                      key={idx} 
+                      className="p-4 bg-slate-900/50 hover:bg-slate-800 rounded-xl border border-slate-700/50 transition-all cursor-default"
+                    >
+                      <span className="text-[10px] sm:text-xs font-black text-slate-200 tracking-wider">
+                        {label}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -319,12 +325,11 @@ export default function CompleteMetaAdsMarketingPage() {
       </section>
 
       {/* =========================================================================
-          PART 3: FAKTOR BIAYA IKLAN (ROMPAKAN TOTAL - PREMIUM, RESPONSIVE, TIDAK POLOS)
+          PART 3: FAKTOR BIAYA IKLAN
          ========================================================================= */}
       <section className="py-24 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 space-y-16">
           
-          {/* Header Berwarna Dinamis */}
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-100 text-rose-700 text-xs font-bold uppercase tracking-wider">
               💸 Transparansi Budget Kampanye
@@ -338,10 +343,8 @@ export default function CompleteMetaAdsMarketingPage() {
             </p>
           </div>
 
-          {/* Grid Interaktif yang Atraktif & Sangat Rapi */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             
-            {/* Card 1 */}
             <div className="group bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-blue-300 hover:shadow-2xl hover:shadow-blue-500/5 transition-all duration-300 flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
@@ -355,7 +358,6 @@ export default function CompleteMetaAdsMarketingPage() {
               </div>
             </div>
 
-            {/* Card 2 */}
             <div className="group bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-rose-300 hover:shadow-2xl hover:shadow-rose-500/5 transition-all duration-300 flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
@@ -369,7 +371,6 @@ export default function CompleteMetaAdsMarketingPage() {
               </div>
             </div>
 
-            {/* Card 3 */}
             <div className="group bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-amber-300 hover:shadow-2xl hover:shadow-amber-500/5 transition-all duration-300 flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
@@ -383,7 +384,6 @@ export default function CompleteMetaAdsMarketingPage() {
               </div>
             </div>
 
-            {/* Card 4 */}
             <div className="group bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-emerald-300 hover:shadow-2xl hover:shadow-emerald-500/5 transition-all duration-300 flex flex-col justify-between lg:col-span-1 md:col-span-2">
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
@@ -397,7 +397,6 @@ export default function CompleteMetaAdsMarketingPage() {
               </div>
             </div>
 
-            {/* Card 5 - Promo Banner Spesial di dalam Grid */}
             <div className="group bg-gradient-to-br from-[#0A1128] to-[#121F48] text-white rounded-3xl p-6 shadow-xl flex flex-col justify-between lg:col-span-2 md:col-span-2">
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
@@ -417,74 +416,20 @@ export default function CompleteMetaAdsMarketingPage() {
 
           </div>
 
-          {/* Banner Wilayah Penutup */}
-          <div className="bg-[#B90E39] text-white p-8 rounded-3xl flex flex-col sm:flex-row justify-between items-center gap-6 shadow-xl relative overflow-hidden">
-            <div className="absolute inset-0 bg-white/5 skew-x-12 pointer-events-none" />
-            <p className="text-xs sm:text-sm font-medium text-center sm:text-left leading-relaxed max-w-lg relative z-10">
-              Kembangkan potensi bisnis digital Anda di area <span className="font-bold text-amber-300">Bogor, Depok, Tangerang, Bekasi, & Karawang</span> secara terarah bersama Toekang Digital.
-            </p>
-            <button className="bg-white text-slate-900 hover:bg-amber-300 hover:scale-105 px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider whitespace-nowrap shadow-md transition-all active:scale-95 relative z-10">
-              HUBUNGI KAMI
-            </button>
-          </div>
-
         </div>
       </section>
 
       {/* =========================================================================
-          PART 4: INFOGRAFIS AGENSI META ADS 3 KOLOM (MODERN & PREMIUM)
+          PART 4: INFOGRAFIS AGENSI
          ========================================================================= */}
       <section className="py-24 bg-[#FAFAFA] border-t border-slate-200 px-6">
-        <div className="max-w-6xl mx-auto bg-[#E5E3DF] rounded-[2.5rem] border border-slate-300/80 grid grid-cols-1 md:grid-cols-12 shadow-lg overflow-hidden">
+        <div className="max-w-6xl mx-auto bg-white rounded-[2.5rem] border border-slate-200 p-8 shadow-lg overflow-hidden flex flex-col items-center justify-center min-h-[350px]">
           
-          {/* Kolom 1: Profil */}
-          <div className="md:col-span-4 bg-white p-8 flex flex-col justify-between items-center text-center space-y-8 border-r border-slate-300/30">
-            <div className="w-20 h-20 bg-slate-50 border border-slate-200 rounded-full flex items-center justify-center text-4xl shadow-inner">
-              👨‍🚀
-            </div>
-            <div className="space-y-3">
-              <h4 className="font-black text-slate-950 text-sm uppercase tracking-tight max-w-[220px]">
-                Viralkan Produk Anda Dengan Strategi Meta Terkini
-              </h4>
-              <span className="inline-block px-3 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[9px] text-slate-500 font-bold uppercase tracking-wider font-mono">
-                Facebook | Instagram | WhatsApp
-              </span>
-            </div>
-            <div className="text-xs font-mono pt-4 border-t border-slate-100 w-full">
-              <p className="text-slate-400 text-[10px]">WWW.TOEKANGDIGITAL.COM</p>
-              <p className="text-[#B90E39] font-black mt-0.5 text-sm">+62 821-3492-9266</p>
-            </div>
-          </div>
-
-          {/* Kolom 2: Detail Bisnis */}
-          <div className="md:col-span-4 p-8 flex flex-col justify-between space-y-8 bg-[#EBE9E5] border-r border-slate-300/30">
-            <div className="space-y-3 text-xs text-slate-600 leading-relaxed font-light">
-              <h5 className="font-extrabold text-slate-900 text-xs uppercase tracking-wider">Layanan Eksklusif Komprehensif</h5>
-              <p>Meta Ads menjadi motor pertumbuhan utama yang dapat menjangkau target market potensial Anda secara aktif harian. Kami membantu meramu formula periklanan kreatif, cepat, dan terukur demi mendorong leads masuk secara optimal.</p>
-            </div>
-            <div>
-              <span className="text-[10px] text-slate-400 font-bold font-mono block uppercase">Digital Agency Partner</span>
-              <h3 className="text-2xl font-black text-[#B90E39] uppercase tracking-tighter">TOEKANG DIGITAL</h3>
-            </div>
-          </div>
-
-          {/* Kolom 3: Alur Pengerjaan */}
-          <div className="md:col-span-4 p-8 bg-[#E5E3DF] flex flex-col justify-between space-y-8">
-            <div className="space-y-4">
-              <h5 className="text-xs font-black text-slate-900 uppercase tracking-widest border-b border-slate-400/60 pb-1.5">ALUR BERIKLAN</h5>
-              <ol className="text-[11px] text-slate-700 space-y-2 font-bold pl-1">
-                <li className="flex items-center gap-2">⏱️ <span>1. BUDGETING</span></li>
-                <li className="flex items-center gap-2">📊 <span>2. ASSESMENT & ANALISA</span></li>
-                <li className="flex items-center gap-2">🛠️ <span>3. SETTING ADS & PAGE</span></li>
-                <li className="flex items-center gap-2">🚀 <span>4. RUNNING ADS</span></li>
-                <li className="flex items-center gap-2">📋 <span>5. REPORT ADS</span></li>
-              </ol>
-            </div>
-            <div className="flex justify-end">
-              <button className="bg-slate-900 hover:bg-slate-950 hover:scale-105 text-amber-400 px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-md transition-all">
-                RUNNING NOW
-              </button>
-            </div>
+          <div className="text-center space-y-4">
+            <div className="text-slate-300 text-5xl">🖼️</div>
+            <p className="text-slate-400 text-sm font-medium tracking-wide">
+              [ Tempatkan Gambar / Infografis Banner Anda di Sini ]
+            </p>
           </div>
 
         </div>

@@ -107,13 +107,17 @@ export default function LogoBrandingPage() {
 
           </div>
         </div>
-        <defs>
-          <linearGradient id="hero_palette_grad" x1="22" y1="8" x2="72" y2="88" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#FFFFFF" />
-            <stop offset="0.4" stopColor="#FBBF24" />
-            <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.2" />
-          </linearGradient>
-        </defs>
+        
+        {/* FIX ERROR: Dibungkus dengan <svg> yang disembunyikan */}
+        <svg width="0" height="0" className="absolute hidden">
+          <defs>
+            <linearGradient id="hero_palette_grad" x1="22" y1="8" x2="72" y2="88" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#FFFFFF" />
+              <stop offset="0.4" stopColor="#FBBF24" />
+              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+        </svg>
       </header>
 
       {/* BACKGROUND UTAMA BAWAH (#FEF5E4) */}
