@@ -4,6 +4,9 @@ import "./globals.css";
 import Navbar from "@/components/navbar";
 import Link from "next/link";
 
+// 👇 TAMBAHAN BARU: Memanggil komponen Scroll Progress kita
+import ScrollProgress from "@/components/scrollprogress";
+
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -17,9 +20,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
+    // 👇 TAMBAHAN BARU: Menambahkan scroll-smooth di tag html
+    <html lang="id" className="scroll-smooth">
       <body className={`${inter.className} antialiased flex flex-col min-h-screen`}>
         
+        {/* 👇 TAMBAHAN BARU: Garis Scroll Premium */}
+        <ScrollProgress />
+
         {/* 1. NAVBAR GLOBAL */}
         <Navbar />
 
