@@ -16,6 +16,27 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
     return <>{children}</>;
   }
 
+  // 📝 DATA MENU FOOTER
+  const usefulLinks = [
+    { name: "Beranda", url: "/" },
+    { name: "Tentang Kami", url: "/tentang-kami" },
+    { name: "Portofolio", url: "/portofolio" },
+    { name: "Pricing", url: "/pricing" },
+    { name: "Faq", url: "/faq" },
+    { name: "Blog", url: "/blog" },
+    { name: "Term Of Condition", url: "/term-of-condition" },
+    { name: "Belanja", url: "/belanja" },
+  ];
+
+  const serviceLinks = [
+    { name: "Social Media Management", url: "/services/social-media-management" },
+    { name: "Website Management", url: "/services/website-management" },
+    { name: "E-Commerce", url: "/services/e-commerce" },
+    { name: "Logo & Branding Kit", url: "/services/logo-branding-kit" },
+    { name: "Facebook and Instagram Ads", url: "/services/facebook-instagram-ads" },
+    { name: "Website Development", url: "/services/website-development" },
+  ];
+
   // Jika TIDAK (di Halaman Publik), tampilkan full dengan Navbar, CTA, dan Footer
   return (
     <>
@@ -72,25 +93,29 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
               </div>
             </div>
 
-            {/* Kolom 2: Useful Links */}
+            {/* Kolom 2: Useful Links (Sudah Dinamis) */}
             <div>
               <h3 className="text-amber-400 font-bold text-lg mb-6">Useful Links</h3>
               <ul className="space-y-4 text-sm font-medium text-white/80">
-                {["Beranda", "Tentang Kami", "Portofolio", "Pricing", "Faq", "Blog", "Term Of Condition", "Belanja"].map((link) => (
-                  <li key={link}>
-                    <Link href="#" className="hover:text-amber-400 transition-colors block">{link}</Link>
+                {usefulLinks.map((item) => (
+                  <li key={item.name}>
+                    <Link href={item.url} className="hover:text-amber-400 transition-colors block">
+                      {item.name}
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Kolom 3: Our Services */}
+            {/* Kolom 3: Our Services (Sudah Dinamis) */}
             <div>
               <h3 className="text-amber-400 font-bold text-lg mb-6">Our Services</h3>
               <ul className="space-y-4 text-sm font-medium text-white/80">
-                {["Social Media Management", "Website Management", "Marketplace Management", "Logo & Branding Kit", "Mobile App Development", "Website Development"].map((service) => (
-                  <li key={service}>
-                    <Link href="#" className="hover:text-amber-400 transition-colors block">{service}</Link>
+                {serviceLinks.map((item) => (
+                  <li key={item.name}>
+                    <Link href={item.url} className="hover:text-amber-400 transition-colors block">
+                      {item.name}
+                    </Link>
                   </li>
                 ))}
               </ul>
