@@ -32,7 +32,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
     { name: "Social Media Management", url: "/services/social-media-management" },
     { name: "Website Management", url: "/services/website-management" },
     { name: "E-Commerce", url: "/services/e-commerce" },
-    { name: "Logo & Branding Kit", url: "/services/logo-branding-kit" },
+    { name: "Logo & Branding Kit", url: "/services/Logo-&-Branding" },
     { name: "Facebook and Instagram Ads", url: "/services/facebook-instagram-ads" },
     { name: "Website Development", url: "/services/website-development" },
   ];
@@ -58,10 +58,16 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
           <p className="text-slate-500 text-sm md:text-base leading-relaxed max-w-2xl mx-auto font-medium text-justify sm:text-center">
             Kami tahu mencoba dan menggunakan layanan baru itu sangat mengkhawatirkan, itu sebabnya kami memberikan layanan terbaik <strong className="text-slate-800">100% bebas risiko</strong> untuk kamu dan bisnis kamu.
           </p>
-          <div className="pt-2">
-            <button className="bg-[#B80B38] hover:bg-[#96092e] text-white font-bold px-10 py-4 rounded-xl shadow-[0_15px_30px_-10px_rgba(184,11,56,0.4)] transition-all duration-300 hover:-translate-y-1 uppercase tracking-widest text-xs md:text-sm">
+         <div className="pt-2">
+            {/* 🔥 Tombol diubah jadi link WhatsApp dengan pesan otomatis */}
+            <a 
+              href="https://wa.me/6281239616477?text=Halo%20Tim%20Toekang%20Digital,%20saya%20butuh%20bantuan%20untuk%20mengembangkan%20bisnis%20saya.%20Bisa%20diskusi?" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-block bg-[#B80B38] hover:bg-[#96092e] text-white font-bold px-10 py-4 rounded-xl shadow-[0_15px_30px_-10px_rgba(184,11,56,0.4)] transition-all duration-300 hover:-translate-y-1 uppercase tracking-widest text-xs md:text-sm"
+            >
               Hubungi Kami Sekarang
-            </button>
+            </a>
           </div>
         </div>
       </section>
