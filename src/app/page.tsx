@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { client } from "@/sanity/lib/client"; 
+import { supabase } from "@/lib/supabase";
 import Link from "next/link";
+// 🔥 IMPORT KOMPONEN MITRA (Animasi Marquee Logo) 🔥
+import MitraSection from "@/components/mitra-section";
 
 // ==========================================
 // 0. KOMPONEN ANIMASI REVEAL (STAGGERED & BLUR)
@@ -48,20 +50,25 @@ export default function Home() {
   const [posts, setPosts] = useState<any[]>([]);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Fungsi penarik data Sanity
+  // Penarik Artikel Supabase
   useEffect(() => {
-    const ambilDataSanity = async () => {
+    const ambilDataSupabase = async () => {
       try {
-        const data = await client.fetch(`*[_type == "post"] | order(_createdAt desc)`);
-        setPosts(data);
+        const { data, error } = await supabase
+          .from("artikel")
+          .select("*")
+          .order("created_at", { ascending: false }); 
+
+        if (error) throw error;
+        setPosts(data || []);
       } catch (error) {
-        console.error("Gagal menarik data:", error);
+        console.error("Gagal menarik data dari Supabase:", error);
       }
     };
-    ambilDataSanity();
+    ambilDataSupabase();
   }, []);
 
-  // Fungsi Indikator Scroll Bar Atas
+  // Indikator Scroll Bar Atas
   useEffect(() => {
     const handleScroll = () => {
       const totalScroll = document.documentElement.scrollTop;
@@ -93,24 +100,9 @@ export default function Home() {
   ];
 
   const alurMetodologi = [
-    {
-      nomor: "01",
-      tagline: "Reach & Engage",
-      kata: "Connect",
-      desc: "Kami membangun jembatan antara brand Anda dan audiens yang tepat. Melalui strategi social media yang tajam dan kampanye digital ads yang terukur, kami memastikan pesan Anda didengar oleh mereka yang peduli.",
-    },
-    {
-      nomor: "02",
-      tagline: "Build & Innovate",
-      kata: "Develop",
-      desc: "Ide brilian membutuhkan eksekusi yang sempurna. Tim developer kami merancang website dan aplikasi mobile dengan UI/UX premium yang tidak hanya indah, tapi juga cepat, aman, dan responsif.",
-    },
-    {
-      nomor: "03",
-      tagline: "Analyze & Profit",
-      kata: "Convert",
-      desc: "Trafik tanpa konversi hanyalah angka. Kami mengoptimalkan setiap titik interaksi (touchpoint) pelanggan Anda menjadi mesin pencetak penjualan dan pertumbuhan bisnis yang nyata.",
-    }
+    { nomor: "01", tagline: "Reach & Engage", kata: "Connect", desc: "Kami membangun jembatan antara brand Anda dan audiens yang tepat. Melalui strategi social media yang tajam dan kampanye digital ads yang terukur, kami memastikan pesan Anda didengar oleh mereka yang peduli." },
+    { nomor: "02", tagline: "Build & Innovate", kata: "Develop", desc: "Ide brilian membutuhkan eksekusi yang sempurna. Tim developer kami merancang website dan aplikasi mobile dengan UI/UX premium yang tidak hanya indah, tapi juga cepat, aman, dan responsif." },
+    { nomor: "03", tagline: "Analyze & Profit", kata: "Convert", desc: "Trafik tanpa konversi hanyalah angka. Kami mengoptimalkan setiap titik interaksi (touchpoint) pelanggan Anda menjadi mesin pencetak penjualan dan pertumbuhan bisnis yang nyata." }
   ];
 
   const portfolioData = [
@@ -133,9 +125,7 @@ export default function Home() {
         style={{ width: `${scrollProgress * 100}%` }} 
       />
 
-      {/* =========================================================================
-          LAYER 1: HERO & SERVICES
-          ========================================================================= */}
+      {/* LAYER 1: HERO & SERVICES */}
       <div className="relative w-full">
         
         {/* 1. HERO SECTION (STICKY) */}
@@ -202,10 +192,9 @@ export default function Home() {
           </header>
         </div>
 
-        {/* 👇 BUFFER SCROLL 1: Memberi waktu ekstra agar Hero tidak langsung tertutup */}
         <div className="h-[50vh] w-full pointer-events-none" />
 
-        {/* 2. SERVICES SECTION (MELUNCUR) */}
+        {/* 2. SERVICES SECTION */}
         <div className="relative z-10 bg-white rounded-t-[3rem] md:rounded-t-[4rem] shadow-[0_-30px_80px_rgba(0,0,0,0.15)] border-t border-slate-100 overflow-hidden">
           <section className="py-20 md:py-32">
             <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
@@ -250,12 +239,10 @@ export default function Home() {
         </div>
       </div>
 
-      {/* =========================================================================
-          LAYER 2: METHODOLOGY & CLIENTS
-          ========================================================================= */}
+      {/* LAYER 2: METHODOLOGY & CLIENTS */}
       <div className="relative w-full">
         
-        {/* 3. METHODOLOGY FUNNEL (STICKY) */}
+        {/* 3. METHODOLOGY FUNNEL */}
         <div className="relative md:sticky top-0 md:h-screen w-full flex items-center bg-[#B80B38] text-white z-0 overflow-hidden py-16 md:py-0 border-t-4 border-[#96092e]">
           <div className="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-white/5 blur-[120px] pointer-events-none" />
           
@@ -318,60 +305,42 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 👇 BUFFER SCROLL 2 */}
         <div className="h-[30vh] w-full pointer-events-none" />
 
-        {/* 4 & 5. CLIENTS + TECH STACK (MELUNCUR) */}
+        {/* 4. CLIENTS MARQUEE (MENGGUNAKAN KOMPONEN MITRA SUPABASE) */}
         <div className="relative z-10 bg-[#FEF5E4] rounded-t-[3rem] md:rounded-t-[4rem] shadow-[0_-30px_80px_rgba(0,0,0,0.25)] border-t border-amber-200/50">
-          <section className="py-20 md:py-28 border-b border-amber-900/5">
-            <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12 text-center space-y-20">
-              
-              <div className="space-y-12">
-                <Reveal delay={0}>
-                  <h2 className="text-xl md:text-3xl lg:text-4xl font-black text-[#B80B38] uppercase tracking-wide px-4">
-                    <span className="font-black text-slate-900">Ratusan Client</span> Sudah <span className="font-black text-slate-900">Kerja Sama</span>
-                  </h2>
-                </Reveal>
-                <Reveal delay={150}>
-                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3 md:gap-6 justify-items-center opacity-80">
-                    {Array.from({ length: 16 }).map((_, index) => (
-                      <div key={index} className="w-14 h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 bg-white/60 backdrop-blur-sm rounded-xl flex items-center justify-center border border-slate-200 grayscale hover:grayscale-0 hover:bg-white hover:scale-110 hover:shadow-xl transition-all duration-300 cursor-pointer">
-                        <span className="text-[9px] md:text-[10px] lg:text-xs font-bold text-slate-400">Client {index + 1}</span>
-                      </div>
-                    ))}
-                  </div>
-                </Reveal>
-              </div>
+          
+          {/* 🔥 INILAH KOMPONEN LOGO BERJALAN DARI SUPABASE 🔥 */}
+          <MitraSection />
 
-              <div className="w-16 md:w-24 h-1 bg-[#B80B38]/20 mx-auto rounded-full" />
-
-              <div className="space-y-12">
-                <Reveal delay={0}>
-                  <h2 className="text-xl md:text-3xl lg:text-4xl font-black text-[#B80B38] tracking-wide leading-tight">
-                    Partner Supporting Teknologi Layanan
-                  </h2>
-                  <p className="text-slate-600 font-medium text-sm md:text-base mt-3">Teknologi Ini Membantu Bisnis Kamu Semakin Melejit</p>
-                </Reveal>
-                <Reveal delay={150}>
-                  <div className="flex flex-wrap justify-center items-center gap-8 md:gap-10 lg:gap-16">
-                    {[
-                      { name: "Cloudflare", url: "https://upload.wikimedia.org/wikipedia/commons/4/4b/Cloudflare_Logo.svg" },
-                      { name: "LiteSpeed", url: "data:image/svg+xml;utf8,<svg viewBox='0 0 250 50' xmlns='http://www.w3.org/2000/svg'><text x='10' y='35' font-family='Arial, sans-serif' font-size='32' font-weight='900' fill='%230b2a5c'>LITE<tspan fill='%23f7931e'>S</tspan>PEED</text></svg>" }, 
-                      { name: "cPanel", url: "https://cdn.worldvectorlogo.com/logos/cpanel.svg" },
-                      { name: "NGINX", url: "https://upload.wikimedia.org/wikipedia/commons/c/c5/Nginx_logo.svg" },
-                      { name: "Apache", url: "https://upload.wikimedia.org/wikipedia/commons/d/db/Apache_Software_Foundation_Logo_%282016%29.svg" }
-                    ].map((partner, index) => (
-                      <div key={index} className="flex flex-col items-center justify-center gap-2 group cursor-pointer w-16 sm:w-20 md:w-28">
-                        <img src={partner.url} alt={partner.name} className="h-8 sm:h-10 md:h-14 w-auto object-contain grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500 drop-shadow-sm" />
-                      </div>
-                    ))}
-                  </div>
-                </Reveal>
-              </div>
-
+          {/* 5. TECH STACK */}
+          <section className="py-20 border-b border-amber-900/5">
+            <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12 text-center space-y-12">
+              <Reveal delay={0}>
+                <h2 className="text-xl md:text-3xl lg:text-4xl font-black text-[#B80B38] tracking-wide leading-tight">
+                  Partner Supporting Teknologi Layanan
+                </h2>
+                <p className="text-slate-600 font-medium text-sm md:text-base mt-3">Teknologi Ini Membantu Bisnis Kamu Semakin Melejit</p>
+              </Reveal>
+              <Reveal delay={150}>
+                <div className="flex flex-wrap justify-center items-center gap-8 md:gap-10 lg:gap-16">
+                  {[
+                    { name: "Cloudflare", url: "https://upload.wikimedia.org/wikipedia/commons/4/4b/Cloudflare_Logo.svg" },
+                    { name: "LiteSpeed", url: "data:image/svg+xml;utf8,<svg viewBox='0 0 250 50' xmlns='http://www.w3.org/2000/svg'><text x='10' y='35' font-family='Arial, sans-serif' font-size='32' font-weight='900' fill='%230b2a5c'>LITE<tspan fill='%23f7931e'>S</tspan>PEED</text></svg>" }, 
+                    { name: "cPanel", url: "https://cdn.worldvectorlogo.com/logos/cpanel.svg" },
+                    { name: "NGINX", url: "https://upload.wikimedia.org/wikipedia/commons/c/c5/Nginx_logo.svg" },
+                    { name: "Apache", url: "https://upload.wikimedia.org/wikipedia/commons/d/db/Apache_Software_Foundation_Logo_%282016%29.svg" }
+                  ].map((partner, index) => (
+                    <div key={index} className="flex flex-col items-center justify-center gap-2 group cursor-pointer w-16 sm:w-20 md:w-28">
+                      <img src={partner.url} alt={partner.name} className="h-8 sm:h-10 md:h-14 w-auto object-contain grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500 drop-shadow-sm" />
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
             </div>
           </section>
 
+          {/* FRAMEWORK & TECH STACK SECTION */}
           <section className="py-16 md:py-20 lg:py-28 bg-white">
             <div className="max-w-7xl mx-auto px-6 lg:px-12 text-center space-y-12">
               <Reveal delay={0}>
@@ -403,7 +372,7 @@ export default function Home() {
           ========================================================================= */}
       <div className="relative w-full">
         
-        {/* 6. LATEST WORK PORTFOLIO (STICKY) */}
+        {/* 6. LATEST WORK PORTFOLIO */}
         <div className="relative md:sticky top-0 md:h-screen w-full flex items-center overflow-hidden bg-[#0B1120] text-white z-0 py-24 md:py-0">
           <div className="absolute top-0 right-0 w-[30rem] h-[30rem] bg-[#B80B38]/10 rounded-full blur-[120px] pointer-events-none" />
 
@@ -459,10 +428,9 @@ export default function Home() {
           </div>
         </div>
 
-        {/* 👇 BUFFER SCROLL 3 */}
         <div className="h-[30vh] w-full pointer-events-none" />
 
-        {/* 6.5 ARTIKEL & AKHIR HALAMAN (MELUNCUR) */}
+        {/* 6.5 ARTIKEL & AKHIR HALAMAN */}
         <div className="relative z-10 bg-slate-50 rounded-t-[3rem] md:rounded-t-[4rem] shadow-[0_-30px_80px_rgba(0,0,0,0.3)] border-t border-white/20">
           
           <section className="py-20 md:py-28">
@@ -472,7 +440,7 @@ export default function Home() {
                   <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Artikel & Info <span className="text-[#B80B38]">Terbaru</span></h2>
                 </Reveal>
                 <Reveal delay={150}>
-                  <p className="text-slate-500 font-medium max-w-2xl mx-auto text-sm md:text-base">Data di bawah ini ditarik secara real-time langsung dari Sanity CMS.</p>
+                  <p className="text-slate-500 font-medium max-w-2xl mx-auto text-sm md:text-base">Data di bawah ini ditarik secara real-time langsung dari Supabase CMS.</p>
                 </Reveal>
               </div>
 
@@ -481,11 +449,11 @@ export default function Home() {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                   {posts.slice(0,3).map((post: any, i) => (
-                    <Reveal key={post._id} delay={200 + (i * 100)}>
-                      <Link href={`/blog/${post.slug.current}`} className="bg-white p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-[0_20px_40px_rgba(184,11,56,0.1)] transition-all duration-500 transform hover:-translate-y-3 flex flex-col justify-between h-full cursor-pointer group">
+                    <Reveal key={post.id} delay={200 + (i * 100)}>
+                      <Link href={`/blog/${post.slug}`} className="bg-white p-6 md:p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-[0_20px_40px_rgba(184,11,56,0.1)] transition-all duration-500 transform hover:-translate-y-3 flex flex-col justify-between h-full cursor-pointer group">
                         <div>
                           <div className="inline-block px-4 py-1.5 mb-5 rounded-full bg-amber-100 text-amber-700 font-bold text-[10px] uppercase tracking-widest">Artikel Terbaru</div>
-                          <h3 className="text-xl md:text-2xl font-black text-slate-900 mb-3 leading-tight group-hover:text-[#B80B38] transition-colors">{post.title}</h3>
+                          <h3 className="text-xl md:text-2xl font-black text-slate-900 mb-3 leading-tight group-hover:text-[#B80B38] transition-colors">{post.judul}</h3>
                         </div>
                         <div className="mt-8 flex items-center gap-2 text-[#B80B38] font-bold text-sm">
                           Baca Selengkapnya

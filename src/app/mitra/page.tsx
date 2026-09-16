@@ -1,14 +1,32 @@
 "use client";
 
+import { useState, useEffect } from "react";
+import { supabase } from "@/lib/supabase";
+
 export default function MitraPage() {
-  // Placeholder data untuk logo klien. 
-  // Nanti URL gambar (src) bisa diganti dengan path logo asli (misal: "/images/clients/pertamina.png")
-  const clients = Array.from({ length: 24 }).map((_, i) => ({
-    id: i + 1,
-    name: `Client Mitra ${i + 1}`,
-    // Menggunakan placeholder logo generic agar tidak kosong
-    src: `https://ui-avatars.com/api/?name=C+${i + 1}&background=random&color=fff&size=128&font-size=0.4`,
-  }));
+  const [mitraList, setMitraList] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Tarik data logo dari Supabase saat halaman dibuka
+  useEffect(() => {
+    const fetchMitra = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("mitra")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+        setMitraList(data || []);
+      } catch (error) {
+        console.error("Gagal menarik data mitra:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchMitra();
+  }, []);
 
   return (
     <div className="bg-[#FEF5E4] text-slate-900 min-h-screen overflow-x-hidden selection:bg-[#B80B38]/20 selection:text-[#B80B38] pt-24 pb-20">
@@ -34,25 +52,42 @@ export default function MitraPage() {
       </section>
 
       {/* 2. CLIENT LOGO GRID SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pb-24">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 md:gap-10 items-center justify-items-center">
-          {clients.map((client) => (
-            <div 
-              key={client.id} 
-              className="group relative w-full aspect-square md:aspect-video flex items-center justify-center p-4 bg-transparent hover:bg-white rounded-2xl transition-all duration-300 hover:shadow-lg border border-transparent hover:border-slate-100 cursor-pointer"
-            >
-              {/* 
-                Efek Grayscale: Logo akan berwarna abu-abu secara default.
-                Saat di-hover, efek grayscale hilang (berwarna) dan sedikit membesar.
-              */}
-              <img 
-                src={client.src} 
-                alt={client.name} 
-                className="max-w-full max-h-full object-contain filter grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
-              />
-            </div>
-          ))}
-        </div>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pb-24 min-h-[40vh]">
+        
+        {/* Tampilan Loading */}
+        {isLoading ? (
+          <div className="flex flex-col items-center justify-center h-full pt-10">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-4 border-[#B80B38] mb-4"></div>
+            <p className="text-slate-400 font-medium animate-pulse">Memuat daftar mitra...</p>
+          </div>
+        ) : mitraList.length === 0 ? (
+          /* Tampilan Jika Belum Ada Logo Sama Sekali */
+          <div className="flex flex-col items-center justify-center pt-10 text-slate-400">
+            <svg className="w-16 h-16 mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            <p className="font-medium text-lg">Belum ada mitra yang ditampilkan.</p>
+          </div>
+        ) : (
+          /* Tampilan Grid Logo (Sudah Terhubung Supabase) */
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 md:gap-10 items-center justify-items-center">
+            {mitraList.map((client) => (
+              <div 
+                key={client.id} 
+                className="group relative w-full aspect-square md:aspect-video flex items-center justify-center p-4 bg-transparent hover:bg-white rounded-2xl transition-all duration-300 hover:shadow-lg border border-transparent hover:border-slate-100 cursor-pointer"
+              >
+                {/* 
+                  Efek Grayscale: Logo akan berwarna abu-abu secara default.
+                  Saat di-hover, efek grayscale hilang (berwarna) dan sedikit membesar.
+                */}
+                <img 
+                  src={client.image_url} 
+                  alt={client.nama}
+                  title={client.nama}
+                  className="max-w-full max-h-full object-contain filter grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
+                />
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 3. CALL TO ACTION (CTA) PARTNERSHIP */}
